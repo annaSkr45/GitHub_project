@@ -1,0 +1,35 @@
+@host = http://localhost:5136
+
+GET {{host}}/api/database
+Accept: application/json
+
+###
+GET http://localhost:5136/api/products?page=1&pageSize=5&sortBy=price&sortDir=desc
+
+###
+GET http://localhost:5136/api/products?page=3&pageSize=10&sortBy=price&sortDir=desc
+
+###
+GET http://localhost:5136/api/products?page=3&pageSize=10&sortBy=price&sortDir=asc
+
+###
+GET http://localhost:5136/api/products
+
+###
+
+POST {{host}}/api/products/1/image
+Content-Type: multipart/form-data; boundary=X
+
+--X
+Content-Disposition: form-data; name="file"; filename="photo.jpg"
+Content-Type: image/jpeg
+
+< ./photo.jpg
+--X--
+
+###
+GET {{host}} api/products/boom
+
+###
+GET http://localhost:5136/api/Products
+
