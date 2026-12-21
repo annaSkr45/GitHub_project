@@ -33,3 +33,9 @@ GET {{host}} api/products/boom
 ###
 GET http://localhost:5136/api/Products
 
+###
+GET http://localhost:5136/ping
+
+###
+GET http://localhost:5136/api/products
+X-Fail: true

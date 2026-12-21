@@ -5,6 +5,8 @@ using FluentValidation;
 using Scalar.AspNetCore;
 using ProductManagement.API.ErrorHandling;
 
+using Microsoft.AspNetCore.HttpLogging;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
@@ -27,6 +29,17 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 var app = builder.Build();
 
+
+builder.Services.AddHttpLogging(option =>
+{
+    option.LoggingFields = HttpLoggingFields.RequestMethod
+                        | HttpLoggingFields.RequestPath
+                        | HttpLoggingFields.ResponseStatusCode
+                        | HttpLoggingFields.Duration;
+
+});
+
+app.UseHttpLogging();
 app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
@@ -46,9 +59,21 @@ app.Use(async (context, next) =>
     await next();
 });
 
+app.Use(async (context, next) =>
+{
+    if (context.Request.Headers["X-Fail"] == "true")
+        throw new InvalidOperationException("Boom from middleware");
 
+    await next();
+});
+
+app.UseExceptionHandler();
 
 app.UseHttpsRedirection();
 app.UseAuthorization();
+
+app.Run(async context =>
+    await context.Response.WriteAsync("run!"));
+
 app.MapControllers();
 app.Run();
