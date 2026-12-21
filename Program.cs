@@ -27,8 +27,6 @@ builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
-var app = builder.Build();
-
 
 builder.Services.AddHttpLogging(option =>
 {
@@ -38,6 +36,9 @@ builder.Services.AddHttpLogging(option =>
                         | HttpLoggingFields.Duration;
 
 });
+
+var app = builder.Build();
+
 
 app.UseHttpLogging();
 app.UseExceptionHandler();
