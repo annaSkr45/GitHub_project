@@ -37,24 +37,16 @@ if (app.Environment.IsDevelopment())
 
 app.Use(async (context, next) =>
 {
-    Console.WriteLine("A before");
+    if (context.Request.Path == "/ping")
+    {
+        await context.Response.WriteAsync("pong");
+        return;
+    }
+
     await next();
-    Console.WriteLine("A after");
 });
 
-app.Use(async (context, next) =>
-{
-    Console.WriteLine("B before");
-    await next();
-    Console.WriteLine("B after");
-});
 
-app.Use(async (context, next) =>
-{
-    Console.WriteLine("C before");
-    await next();
-    Console.WriteLine("C after");
-});
 
 app.UseHttpsRedirection();
 app.UseAuthorization();
