@@ -39,3 +39,14 @@ GET http://localhost:5136/ping
 ###
 GET http://localhost:5136/api/products
 X-Fail: true
+
+
+###
+GET http://localhost:5136/api/products?page=1&pageSize=50&sortBy=price&sortDir=asc
+
+###
+GET http://localhost:5136/api/products?page=1&pageSize=10&sortBy=price&sortDir=asc
+
+###
+GET  http://localhost:5136/api/products
+X-Correlation-Id: test-123

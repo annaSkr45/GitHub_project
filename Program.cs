@@ -4,8 +4,10 @@ using ProductManagement.API.Services;
 using FluentValidation;
 using Scalar.AspNetCore;
 using ProductManagement.API.ErrorHandling;
+using ProductManagement.API.Middleware;
 
 using Microsoft.AspNetCore.HttpLogging;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -40,6 +42,8 @@ builder.Services.AddHttpLogging(option =>
 var app = builder.Build();
 
 
+app.UseCorrelationId(); // перший у конвеєрі
+app.UseRequestTiming();
 app.UseHttpLogging();
 app.UseExceptionHandler();
 
@@ -68,8 +72,6 @@ app.Use(async (context, next) =>
     await next();
 });
 
-app.UseExceptionHandler();
-
 app.UseHttpsRedirection();
 app.UseAuthorization();
 
@@ -78,3 +80,4 @@ app.Run(async context =>
 
 app.MapControllers();
 app.Run();
+
